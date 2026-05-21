@@ -1,0 +1,25 @@
+# Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Output data (large generated directories)
+simulation_results/
+analysis/
+
+# IDE and tooling
+.vscode/
+.claude/
+*.code-workspace
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
