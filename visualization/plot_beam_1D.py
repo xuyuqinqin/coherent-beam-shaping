@@ -53,7 +53,7 @@ def plot_beam_1d_pro(I_norm, angle_limit, results, title_suffix, save_path):
     plt.close(fig)
 
 
-def plot_beam_1d_pro_mark(I_norm, angle_limit, results, title_suffix, save_path, show_main_lobe_angle=True, show_sidelobe_info=True):
+def plot_beam_1d_pro_mark(I_norm, angle_limit, results, title_suffix, save_path, show_main_lobe_angle=True, show_gratinglobe_info=True):
 
     color = color_short_wavelength if cfg.wavelength < 1.2e-6 else color_long_wavelength
 
@@ -74,18 +74,18 @@ def plot_beam_1d_pro_mark(I_norm, angle_limit, results, title_suffix, save_path,
     right_fwhm = theta_axis[main_idx + right_idx[0]] if len(right_idx) > 0 else theta_axis[-1]
     
     peaks, properties = find_peaks(profile, height=0.05)
-    sidelobe_peaks = [p for p in peaks if p != main_idx]
-    sidelobe_thetas = theta_axis[sidelobe_peaks]
-    sidelobe_vals = profile[sidelobe_peaks]
-    if len(sidelobe_vals) > 0:
-        max_sidelobe_idx = np.argmax(sidelobe_vals)
-        max_sidelobe_val = sidelobe_vals[max_sidelobe_idx]
-        max_sidelobe_theta = sidelobe_thetas[max_sidelobe_idx]
-        rel_sidelobe = max_sidelobe_val / main_max
+    gratinglobe_peaks = [p for p in peaks if p != main_idx]
+    gratinglobe_thetas = theta_axis[gratinglobe_peaks]
+    gratinglobe_vals = profile[gratinglobe_peaks]
+    if len(gratinglobe_vals) > 0:
+        max_gratinglobe_idx = np.argmax(gratinglobe_vals)
+        max_gratinglobe_val = gratinglobe_vals[max_gratinglobe_idx]
+        max_gratinglobe_theta = gratinglobe_thetas[max_gratinglobe_idx]
+        rel_gratinglobe = max_gratinglobe_val / main_max
     else:
-        max_sidelobe_val = None
-        max_sidelobe_theta = None
-        rel_sidelobe = None
+        max_gratinglobe_val = None
+        max_gratinglobe_theta = None
+        rel_gratinglobe = None
 
     fig, ax = plt.subplots(figsize=figure_size)
     ax.plot(theta_axis, profile, color=color, linewidth=2.5, label='Beam Profile')
@@ -97,18 +97,18 @@ def plot_beam_1d_pro_mark(I_norm, angle_limit, results, title_suffix, save_path,
     ax.text(right_fwhm + extend, arrow_y+0.05, 'FWHM', color='black', fontsize=20, ha='left', va='center')
 
 
-    if max_sidelobe_val is not None and max_sidelobe_theta is not None:
-        ax.plot(max_sidelobe_theta, max_sidelobe_val, 'ko', label=f'Sidelobe {rel_sidelobe:.2f}')
-        if show_sidelobe_info:
-            if max_sidelobe_theta < main_theta:
-                ax.text(max_sidelobe_theta + extend/2, max_sidelobe_val, f"Sidelobe\n{rel_sidelobe:.2f}@{max_sidelobe_theta:.2f}°", ha='left', va='top', fontsize=18)
+    if max_gratinglobe_val is not None and max_gratinglobe_theta is not None:
+        ax.plot(max_gratinglobe_theta, max_gratinglobe_val, 'ko', label=f'Grating Lobe {rel_gratinglobe:.2f}')
+        if show_gratinglobe_info:
+            if max_gratinglobe_theta < main_theta:
+                ax.text(max_gratinglobe_theta + extend/2, max_gratinglobe_val, f"Grating Lobe\n{rel_gratinglobe:.2f}@{max_gratinglobe_theta:.2f}°", ha='left', va='top', fontsize=18)
             else:
-                ax.text(max_sidelobe_theta - extend/2, max_sidelobe_val, f"Sidelobe\n{rel_sidelobe:.2f}@{max_sidelobe_theta:.2f}°", ha='right', va='top', fontsize=18)
+                ax.text(max_gratinglobe_theta - extend/2, max_gratinglobe_val, f"Grating Lobe\n{rel_gratinglobe:.2f}@{max_gratinglobe_theta:.2f}°", ha='right', va='top', fontsize=18)
         else:
-            if max_sidelobe_theta < main_theta:
-                ax.text(max_sidelobe_theta + extend/2, max_sidelobe_val, f"Sidelobe", ha='left', va='top', fontsize=18)
+            if max_gratinglobe_theta < main_theta:
+                ax.text(max_gratinglobe_theta + extend/2, max_gratinglobe_val, f"Grating Lobe", ha='left', va='top', fontsize=18)
             else:
-                ax.text(max_sidelobe_theta - extend/2, max_sidelobe_val, f"Sidelobe", ha='right', va='top', fontsize=18)
+                ax.text(max_gratinglobe_theta - extend/2, max_gratinglobe_val, f"Grating Lobe", ha='right', va='top', fontsize=18)
 
 
     ax.plot(main_theta, main_max, 'ko', label='Main Lobe')

@@ -6,6 +6,10 @@ __pycache__/
 # Output data (large generated directories)
 simulation_results/
 analysis/
+results/
+
+# Thesis / personal documents
+_thesis_text.txt
 
 # IDE and tooling
 .vscode/

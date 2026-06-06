@@ -102,7 +102,7 @@ def plot_convergence_single(res, wavelength, condition, scan_label, save_path):
     color = COLOR_STATIC if condition == 'static' else COLOR_DYNAMIC
     label = 'SPGD (static)' if condition == 'static' else 'SPGD (dynamic)'
 
-    fig, ax = plt.subplots(figsize=cfg.figure_size)
+    fig, ax = plt.subplots(figsize=(10, 6))
     max_iter = _common_setup(ax, res, None)
     iters = np.arange(max_iter)
 
